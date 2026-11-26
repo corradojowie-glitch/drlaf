@@ -1,0 +1,1731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Everwell | Partner & Outreach Portal (www.drlaf.com)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            everwell: {
+              sage: '#2D4A3E',
+              sageHover: '#223930',
+              sageLight: '#E7EFEA',
+              sageBorder: '#C7D8CE',
+              terracotta: '#C67D53',
+              terracottaHover: '#B06A42',
+              terracottaLight: '#F9EFE9',
+              cream: '#FAF8F5',
+              sand: '#F2EEE7',
+              charcoal: '#1E293B',
+              border: '#E4DFD5'
+            }
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1E293B;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .font-serif-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    .scrollbar-thin::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOAST NOTIFICATION STACK -->
+  <div id="toast-stack" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- TOP EXECUTIVE HEADER -->
+  <header class="bg-everwell-sage text-white border-b border-everwell-sageHover sticky top-0 z-30 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
+          <i data-lucide="leaf" class="w-6 h-6 text-everwell-sageLight"></i>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <h1 class="font-serif-display text-2xl sm:text-3xl font-bold tracking-tight text-white leading-none">
+              Everwell <span class="font-sans text-base sm:text-lg font-normal text-everwell-sageLight">| Partner & Outreach Portal</span>
+            </h1>
+          </div>
+          <p class="text-xs text-everwell-sageLight/85 mt-1 flex flex-wrap items-center gap-2">
+            <a href="https://www.drlaf.com" target="_blank" rel="noopener noreferrer" class="underline decoration-everwell-terracotta hover:text-white font-semibold">www.drlaf.com</a>
+            <span>•</span>
+            <span>Dr. Lynn A. Fraley, PhD</span>
+            <span>•</span>
+            <span>Prepared &amp; Maintained by Jowie Corrado, Executive Assistant</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Live Cloud Sync Status & Primary CTA -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div id="cloud-status-pill"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 border border-white/20 text-xs font-medium text-white">
+          <span id="cloud-status-dot" class="w-2.5 h-2.5 rounded-full bg-amber-300 animate-pulse"></span>
+          <span id="cloud-status-text">Connecting to Cloud...</span>
+        </div>
+
+        <button onclick="seedInitialLeadsToCloud()" id="seed-cloud-btn"
+          class="hidden px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+          <i data-lucide="database" class="w-3.5 h-3.5"></i> Sync Sample Leads to Cloud
+        </button>
+
+        <button onclick="openAddLeadModal()"
+          class="px-4 py-2 rounded-xl bg-everwell-terracotta hover:bg-everwell-terracottaHover text-white text-xs font-semibold shadow-sm flex items-center gap-1.5 transition">
+          <i data-lucide="plus" class="w-4 h-4"></i> Add Partner Lead
+        </button>
+      </div>
+    </div>
+
+    <!-- PRIMARY NAVIGATION TABS -->
+    <nav class="bg-everwell-sand text-everwell-charcoal border-b border-everwell-border overflow-x-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center gap-1.5 text-xs sm:text-sm font-semibold whitespace-nowrap">
+        <button onclick="switchMainTab('dashboard')" data-tab="dashboard"
+          class="nav-tab-btn px-4 py-2 rounded-xl bg-everwell-sage text-white flex items-center gap-2 transition shadow-xs">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i> 1. Executive Progress Dashboard
+        </button>
+        <button onclick="switchMainTab('crm')" data-tab="crm"
+          class="nav-tab-btn px-4 py-2 rounded-xl text-everwell-charcoal hover:bg-everwell-sageLight flex items-center gap-2 transition">
+          <i data-lucide="users" class="w-4 h-4"></i> 2. Multi-Region Partner CRM (US • UK • AU)
+          <span id="nav-badge-active" class="px-2 py-0.5 rounded-full bg-everwell-sage/15 text-everwell-sage text-[11px] font-bold">0</span>
+        </button>
+        <button onclick="switchMainTab('playbook')" data-tab="playbook"
+          class="nav-tab-btn px-4 py-2 rounded-xl text-everwell-charcoal hover:bg-everwell-sageLight flex items-center gap-2 transition">
+          <i data-lucide="book-open" class="w-4 h-4"></i> 3. 5-Chapter Playbook & Script Generator
+        </button>
+        <button onclick="switchMainTab('archive')" data-tab="archive"
+          class="nav-tab-btn px-4 py-2 rounded-xl text-everwell-charcoal hover:bg-everwell-sageLight flex items-center gap-2 transition">
+          <i data-lucide="archive" class="w-4 h-4"></i> 4. Archive Vault
+          <span id="nav-badge-archive" class="px-2 py-0.5 rounded-full bg-everwell-sage/15 text-everwell-sage text-[11px] font-bold">0</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT SHELL -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- =================================================================== -->
+    <!-- MODULE 1: EXECUTIVE PROGRESS DASHBOARD                              -->
+    <!-- =================================================================== -->
+    <section id="tab-dashboard" class="module-view space-y-6">
+      <!-- Executive Hero Card -->
+      <div class="bg-white p-6 rounded-2xl border border-everwell-border shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-everwell-terracotta">Executive Overview • www.drlaf.com</span>
+          <h2 class="font-serif-display text-3xl font-bold text-everwell-sage mt-1">Global Referral & Corporate Outreach Momentum</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            Live pipeline tracking across United States clinical & employer hubs alongside United Kingdom and Australia expansion markets.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2.5 shrink-0">
+          <button onclick="openAddLeadModal()"
+            class="px-4 py-2.5 rounded-xl bg-everwell-sage hover:bg-everwell-sageHover text-white text-xs font-semibold flex items-center gap-2 transition">
+            <i data-lucide="user-plus" class="w-4 h-4"></i> + Add Partner Lead
+          </button>
+          <button onclick="switchMainTab('playbook')"
+            class="px-4 py-2.5 rounded-xl bg-everwell-terracottaLight hover:bg-everwell-terracotta hover:text-white text-everwell-terracotta text-xs font-semibold border border-everwell-terracotta/30 flex items-center gap-2 transition">
+            <i data-lucide="sparkles" class="w-4 h-4"></i> Open Script Generator
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Cards Row -->
+      <div id="kpi-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+      <!-- Regional Breakdown + Stage Funnel Visualization -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Regional Breakdown (US, UK, Australia) -->
+        <div class="lg:col-span-6 bg-white p-6 rounded-2xl border border-everwell-border shadow-xs space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-serif-display text-2xl font-bold text-everwell-sage">Regional Breakdown</h3>
+              <p class="text-xs text-slate-500">Active partner distribution across US, UK, and Australia</p>
+            </div>
+            <i data-lucide="globe" class="w-5 h-5 text-everwell-terracotta"></i>
+          </div>
+          <div id="regional-breakdown-container" class="space-y-4 pt-1"></div>
+        </div>
+
+        <!-- Stage Funnel Visualization -->
+        <div class="lg:col-span-6 bg-white p-6 rounded-2xl border border-everwell-border shadow-xs space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-serif-display text-2xl font-bold text-everwell-sage">Pipeline Stage Funnel</h3>
+              <p class="text-xs text-slate-500">Conversion progression from Identified prospect to Active Partner</p>
+            </div>
+            <i data-lucide="filter" class="w-5 h-5 text-everwell-sage"></i>
+          </div>
+          <div id="stage-funnel-container" class="space-y-3 pt-1"></div>
+        </div>
+      </div>
+
+      <!-- Recent Outreach Activity Log -->
+      <div class="bg-white p-6 rounded-2xl border border-everwell-border shadow-xs">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="font-serif-display text-2xl font-bold text-everwell-sage">Recent Outreach Activity Log</h3>
+            <p class="text-xs text-slate-500">Real-time record of lead additions, stage updates, quick notes, and script copies</p>
+          </div>
+          <button onclick="switchMainTab('crm')" class="text-xs font-semibold text-everwell-terracotta hover:underline">
+            Explore Full CRM →
+          </button>
+        </div>
+        <div id="activity-log-feed" class="divide-y divide-everwell-border"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MODULE 2: MULTI-REGION PARTNER & LEAD CRM (US, UK, AUSTRALIA)       -->
+    <!-- =================================================================== -->
+    <section id="tab-crm" class="module-view hidden space-y-5">
+      <!-- Regional Filter Tabs + View Switcher + Add CTA -->
+      <div class="bg-white p-5 rounded-2xl border border-everwell-border shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="setCrmRegion('ALL')" data-region="ALL"
+            class="crm-region-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-everwell-sage text-white flex items-center gap-2 transition">
+            All Regions <span id="crm-count-ALL" class="px-1.5 py-0.5 rounded-full bg-white/20 text-[11px]">0</span>
+          </button>
+          <button onclick="setCrmRegion('United States')" data-region="United States"
+            class="crm-region-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-everwell-sand text-everwell-charcoal hover:bg-everwell-sageLight flex items-center gap-2 transition">
+            United States <span id="crm-count-US" class="px-1.5 py-0.5 rounded-full bg-everwell-sage/15 text-[11px]">0</span>
+          </button>
+          <button onclick="setCrmRegion('United Kingdom')" data-region="United Kingdom"
+            class="crm-region-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-everwell-sand text-everwell-charcoal hover:bg-everwell-sageLight flex items-center gap-2 transition">
+            United Kingdom <span id="crm-count-UK" class="px-1.5 py-0.5 rounded-full bg-everwell-sage/15 text-[11px]">0</span>
+          </button>
+          <button onclick="setCrmRegion('Australia')" data-region="Australia"
+            class="crm-region-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-everwell-sand text-everwell-charcoal hover:bg-everwell-sageLight flex items-center gap-2 transition">
+            Australia <span id="crm-count-AU" class="px-1.5 py-0.5 rounded-full bg-everwell-sage/15 text-[11px]">0</span>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <!-- Cards vs Table Toggle -->
+          <div class="inline-flex rounded-xl border border-everwell-border bg-everwell-sand p-1">
+            <button onclick="setCrmViewMode('cards')" id="crm-mode-cards"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-everwell-sage text-white flex items-center gap-1.5 transition">
+              <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i> Cards
+            </button>
+            <button onclick="setCrmViewMode('table')" id="crm-mode-table"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold text-everwell-charcoal hover:bg-white/70 flex items-center gap-1.5 transition">
+              <i data-lucide="table" class="w-3.5 h-3.5"></i> Table
+            </button>
+          </div>
+
+          <button onclick="openAddLeadModal()"
+            class="px-4 py-2 rounded-xl bg-everwell-terracotta hover:bg-everwell-terracottaHover text-white text-xs font-semibold flex items-center gap-1.5 transition shadow-xs">
+            <i data-lucide="plus" class="w-4 h-4"></i> + Add Partner Lead
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Bar + Stage Filter + City/Market Filter -->
+      <div class="bg-white p-4 rounded-2xl border border-everwell-border shadow-xs grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="lg:col-span-2 relative">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-2.5"></i>
+          <input type="text" id="crm-search" oninput="renderCrmLeads()"
+            placeholder="Search by contact name, organization, city, focus area, or notes..."
+            class="w-full pl-9 pr-3 py-2 rounded-xl border border-everwell-border text-xs focus:ring-2 focus:ring-everwell-sage outline-none" />
+        </div>
+        <select id="crm-stage-filter" onchange="renderCrmLeads()"
+          class="px-3 py-2 rounded-xl border border-everwell-border text-xs bg-everwell-cream font-medium">
+          <option value="">All Stages</option>
+          <option value="Identified">Identified</option>
+          <option value="Initial Outreach">Initial Outreach</option>
+          <option value="Follow-Up Sent">Follow-Up Sent</option>
+          <option value="Discovery Call">Discovery Call</option>
+          <option value="Active Partner">Active Partner</option>
+        </select>
+        <select id="crm-city-filter" onchange="renderCrmLeads()"
+          class="px-3 py-2 rounded-xl border border-everwell-border text-xs bg-everwell-cream font-medium">
+          <option value="">All Cities / Markets</option>
+        </select>
+      </div>
+
+      <!-- Leads Container -->
+      <div id="crm-leads-container"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MODULE 3: 5-CHAPTER STRATEGIC PLAYBOOK & SCRIPT GENERATOR           -->
+    <!-- =================================================================== -->
+    <section id="tab-playbook" class="module-view hidden space-y-6">
+      <div class="bg-white p-6 rounded-2xl border border-everwell-border shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-everwell-terracotta">Strategic Go-To-Market & Messaging</span>
+          <h2 class="font-serif-display text-3xl font-bold text-everwell-sage mt-1">5-Chapter Strategic Playbook & Outreach Script Generator</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            Review market strategy & save live team playbook notes on the left; customize merge fields and copy outreach scripts on the right.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- LEFT 7 COLUMNS: 5-Chapter Interactive Playbook -->
+        <div class="lg:col-span-7 space-y-3" id="playbook-accordion-container"></div>
+
+        <!-- RIGHT 5 COLUMNS: Interactive Outreach Script Generator -->
+        <div class="lg:col-span-5 bg-white p-6 rounded-2xl border border-everwell-border shadow-xs space-y-4 sticky top-36">
+          <div class="flex items-center justify-between border-b border-everwell-border pb-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-everwell-terracotta">Live Merge Variables</span>
+              <h3 class="font-serif-display text-2xl font-bold text-everwell-sage">Outreach Script Generator</h3>
+            </div>
+            <i data-lucide="sparkles" class="w-5 h-5 text-everwell-terracotta"></i>
+          </div>
+
+          <!-- Script Selector -->
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Select Outreach Template</label>
+            <select id="script-template-selector" onchange="updateScriptPreview()"
+              class="w-full px-3 py-2.5 rounded-xl border border-everwell-border bg-everwell-cream text-xs font-semibold text-everwell-charcoal">
+              <option value="clinic_intro">1. US Integrative Health & Survivorship Clinic Intro</option>
+              <option value="uk_corporate">2. UK Corporate Wellbeing & Working Carers Pitch</option>
+              <option value="au_allied">3. Australia Allied Health & AEST Morning Workshop</option>
+              <option value="expert_advisory">4. Expert Consultant & GLG / Advisory Network Note</option>
+              <option value="discovery_call">5. Discovery Call & Partner Onboarding Follow-Up</option>
+            </select>
+          </div>
+
+          <!-- Live Merge Fields -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">{{FirstName}}</label>
+              <input type="text" id="merge-firstname" oninput="updateScriptPreview()" value="Dr. Elena"
+                class="w-full px-3 py-2 rounded-xl border border-everwell-border text-xs focus:ring-2 focus:ring-everwell-sage outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">{{Organization}}</label>
+              <input type="text" id="merge-organization" oninput="updateScriptPreview()" value="Integrative Oncology & Survivorship Center"
+                class="w-full px-3 py-2 rounded-xl border border-everwell-border text-xs focus:ring-2 focus:ring-everwell-sage outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">{{Region}}</label>
+              <input type="text" id="merge-region" oninput="updateScriptPreview()" value="Tampa, Florida (United States)"
+                class="w-full px-3 py-2 rounded-xl border border-everwell-border text-xs focus:ring-2 focus:ring-everwell-sage outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">{{FocusArea}}</label>
+              <input type="text" id="merge-focusarea" oninput="updateScriptPreview()" value="Post-Treatment Cognitive Recovery"
+                class="w-full px-3 py-2 rounded-xl border border-everwell-border text-xs focus:ring-2 focus:ring-everwell-sage outline-none" />
+            </div>
+          </div>
+
+          <!-- Rendered Script Output -->
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[11px] font-bold uppercase text-slate-500">Live Personalized Script</span>
+              <span id="script-length-meta" class="text-[11px] text-slate-400"></span>
+            </div>
+            <pre id="script-preview-box"
+              class="p-4 rounded-xl bg-everwell-cream border border-everwell-border text-xs text-slate-800 whitespace-pre-wrap font-sans leading-relaxed max-h-64 overflow-y-auto scrollbar-thin"></pre>
+          </div>
+
+          <button onclick="copyGeneratedScript()" id="copy-script-button"
+            class="w-full py-2.5 px-4 rounded-xl bg-everwell-sage hover:bg-everwell-sageHover text-white text-xs font-semibold flex items-center justify-center gap-2 transition shadow-xs">
+            <i data-lucide="copy" class="w-4 h-4"></i> Copy Script
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MODULE 4: ARCHIVE VAULT                                             -->
+    <!-- =================================================================== -->
+    <section id="tab-archive" class="module-view hidden space-y-5">
+      <div class="bg-white p-6 rounded-2xl border border-everwell-border shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-slate-500">Deferred & Non-Responsive Contacts</span>
+          <h2 class="font-serif-display text-3xl font-bold text-everwell-sage mt-1">Archive Vault</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            Contacts archived with reason tags and timestamps. Click "Restore to Pipeline" to re-activate any partner prospect immediately.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <input type="text" id="archive-search" oninput="renderArchiveVault()" placeholder="Search archived contacts..."
+            class="px-3.5 py-2 rounded-xl border border-everwell-border text-xs focus:ring-2 focus:ring-everwell-sage outline-none" />
+          <select id="archive-region-filter" onchange="renderArchiveVault()"
+            class="px-3 py-2 rounded-xl border border-everwell-border text-xs bg-everwell-cream font-medium">
+            <option value="">All Regions</option>
+            <option value="United States">United States</option>
+            <option value="United Kingdom">United Kingdom</option>
+            <option value="Australia">Australia</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="archive-vault-container"></div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-everwell-sand border-t border-everwell-border py-5 px-4 sm:px-6 lg:px-8 text-xs text-slate-600 mt-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div>
+        <strong class="text-everwell-sage">Everwell</strong> • Dr. Lynn A. Fraley, PhD (<a href="https://www.drlaf.com" target="_blank" rel="noopener noreferrer" class="text-everwell-terracotta underline font-medium">www.drlaf.com</a>) • Prepared &amp; Maintained by <strong class="text-everwell-charcoal">Jowie Corrado, Executive Assistant</strong>
+      </div>
+      <div>
+        Partner &amp; Outreach Command Center • Synced with <span class="font-mono text-[11px] bg-white px-1.5 py-0.5 rounded border border-everwell-border">new-amplified-portal</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: + ADD / EDIT PARTNER LEAD                                      -->
+  <!-- ===================================================================== -->
+  <div id="lead-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-xl w-full border border-everwell-border shadow-2xl overflow-hidden my-8">
+      <div class="bg-everwell-sage text-white px-6 py-4 flex items-center justify-between">
+        <h3 id="lead-modal-title" class="font-serif-display text-2xl font-bold">+ Add Partner Lead</h3>
+        <button onclick="closeLeadModal()" class="text-everwell-sageLight hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="lead-form" class="p-6 space-y-4 text-xs">
+        <input type="hidden" id="field-lead-id" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block font-bold uppercase text-slate-600 mb-1">Contact Name & Credentials *</label>
+            <input type="text" id="field-lead-name" required placeholder="e.g., Dr. Elena Vance, PhD"
+              class="w-full px-3 py-2 rounded-xl border border-everwell-border" />
+          </div>
+          <div>
+            <label class="block font-bold uppercase text-slate-600 mb-1">Organization / Clinic *</label>
+            <input type="text" id="field-lead-org" required placeholder="e.g., Pacific Integrative Health"
+              class="w-full px-3 py-2 rounded-xl border border-everwell-border" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div>
+            <label class="block font-bold uppercase text-slate-600 mb-1">Region *</label>
+            <select id="field-lead-region" class="w-full px-3 py-2 rounded-xl border border-everwell-border bg-everwell-cream font-medium">
+              <option value="United States">United States</option>
+              <option value="United Kingdom">United Kingdom</option>
+              <option value="Australia">Australia</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold uppercase text-slate-600 mb-1">City / Market *</label>
+            <input type="text" id="field-lead-city" required placeholder="e.g., Seattle, WA"
+              class="w-full px-3 py-2 rounded-xl border border-everwell-border" />
+          </div>
+          <div>
+            <label class="block font-bold uppercase text-slate-600 mb-1">Pipeline Stage</label>
+            <select id="field-lead-stage" class="w-full px-3 py-2 rounded-xl border border-everwell-border bg-everwell-cream font-medium">
+              <option value="Identified">Identified</option>
+              <option value="Initial Outreach">Initial Outreach</option>
+              <option value="Follow-Up Sent">Follow-Up Sent</option>
+              <option value="Discovery Call">Discovery Call</option>
+              <option value="Active Partner">Active Partner</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block font-bold uppercase text-slate-600 mb-1">Focus Area / Specialty *</label>
+            <input type="text" id="field-lead-focus" required placeholder="e.g., Post-Treatment Cognitive Recovery"
+              class="w-full px-3 py-2 rounded-xl border border-everwell-border" />
+          </div>
+          <div>
+            <label class="block font-bold uppercase text-slate-600 mb-1">Email / Contact Channel</label>
+            <input type="text" id="field-lead-email" placeholder="elena.vance@clinic.org"
+              class="w-full px-3 py-2 rounded-xl border border-everwell-border" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold uppercase text-slate-600 mb-1">Quick Note / Outreach Context</label>
+          <textarea id="field-lead-notes" rows="3" placeholder="Add context about referral fit, next follow-up date, or call notes..."
+            class="w-full px-3 py-2 rounded-xl border border-everwell-border"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-3 border-t border-everwell-border">
+          <button type="button" onclick="closeLeadModal()" class="px-4 py-2 rounded-xl border border-everwell-border text-slate-600 font-semibold hover:bg-slate-50">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-everwell-sage hover:bg-everwell-sageHover text-white font-semibold">Save Partner Lead</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: ARCHIVE LEAD WITH REASON TAG                                   -->
+  <!-- ===================================================================== -->
+  <div id="archive-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full border border-everwell-border shadow-2xl overflow-hidden">
+      <div class="bg-everwell-sage text-white px-6 py-4 flex items-center justify-between">
+        <h3 class="font-serif-display text-2xl font-bold">Archive Partner Lead</h3>
+        <button onclick="closeArchiveModal()" class="text-everwell-sageLight hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="archive-form" class="p-6 space-y-4 text-xs">
+        <input type="hidden" id="archive-lead-id" />
+        <p class="text-slate-600 text-sm">
+          Archive <strong id="archive-lead-label" class="text-everwell-sage"></strong> into the Archive Vault. Choose a reason tag:
+        </p>
+        <div>
+          <label class="block font-bold uppercase text-slate-600 mb-1.5">Archive Reason Tag *</label>
+          <select id="archive-reason-input" class="w-full px-3 py-2.5 rounded-xl border border-everwell-border bg-everwell-cream font-semibold">
+            <option value="Non-Responsive (3-Touch Complete)">Non-Responsive (3-Touch Complete)</option>
+            <option value="Deferred to Next Quarter">Deferred to Next Quarter</option>
+            <option value="Outside Current Scope">Outside Current Scope</option>
+          </select>
+        </div>
+        <div class="flex justify-end gap-2 pt-2 border-t border-everwell-border">
+          <button type="button" onclick="closeArchiveModal()" class="px-4 py-2 rounded-xl border border-everwell-border text-slate-600 font-semibold">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-everwell-terracotta hover:bg-everwell-terracottaHover text-white font-semibold">Move to Archive Vault</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FIREBASE v10 MODULAR SDK + FULL INTERACTIVE PORTAL ENGINE             -->
+  <!-- ===================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // Exact Firebase Project Configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyBJNgZ_2mxQ_tsImBeW78QDX_Bu4apw6mA",
+      authDomain: "new-amplified-portal.firebaseapp.com",
+      projectId: "new-amplified-portal",
+      storageBucket: "new-amplified-portal.firebasestorage.app",
+      messagingSenderId: "986861192413",
+      appId: "1:986861192413:web:070af9ab91681416c64734"
+    };
+
+    const LOCAL_LEADS_KEY = "everwell_leads_cache_v1";
+    const LOCAL_NOTES_KEY = "everwell_playbook_notes_cache_v1";
+    const LOCAL_LOGS_KEY = "everwell_activity_logs_v1";
+
+    const STAGES = [
+      "Identified",
+      "Initial Outreach",
+      "Follow-Up Sent",
+      "Discovery Call",
+      "Active Partner"
+    ];
+
+    const PLAYBOOK_CHAPTERS = [
+      {
+        id: "ch1",
+        badge: "Chapter 1",
+        title: "US Market Expansion & Clinic Partnerships",
+        summary: "Partnering with U.S. integrative health clinics, oncology survivorship teams, and neuropsychology networks to bridge post-discharge cognitive recovery ('chemo brain') and caregiver burnout.",
+        bullets: [
+          "Priority Wave 1 Hubs: Florida (Tampa, Miami), Texas (Houston, Dallas), Arizona (Phoenix), Washington & Idaho.",
+          "Zero administrative burden for clinical staff—Dr. Lynn A. Fraley provides non-clinical educational coaching and structured executive-function roadmaps via www.drlaf.com.",
+          "Ideal Clinical Champions: Oncology Nurse Navigators, Survivorship Medical Directors, and Neuro-Rehab Coordinators."
+        ]
+      },
+      {
+        id: "ch2",
+        badge: "Chapter 2",
+        title: "UK Corporate & Private Health Feasibility",
+        summary: "Entering the United Kingdom through private Harley Street / regional wellness clinics and 'Carer-Friendly' corporate People & Culture leaders.",
+        bullets: [
+          "Focus on private integrative clinics and multinational corporate wellbeing teams rather than slow public procurement.",
+          "Priority Metros: London, Birmingham & West Midlands, Manchester, and Edinburgh.",
+          "Addresses the 1-in-3 UK working carers reducing hours due to unaddressed dementia caregiving strain and post-treatment fatigue."
+        ]
+      },
+      {
+        id: "ch3",
+        badge: "Chapter 3",
+        title: "Australia Wellness & Allied Health Entry",
+        summary: "Leveraging seamless Australian morning AEST live session alignment to support allied health survivorship networks and corporate EAP wellbeing programs.",
+        bullets: [
+          "Priority Metros: Sydney (NSW), Melbourne (Victoria), Brisbane & Gold Coast (QLD), and Perth (WA).",
+          "Live online workshops and 1:1 cognitive recovery sessions run smoothly during 9:00 AM–12:00 PM AEST business hours.",
+          "Bridges the post-diagnosis navigation gap where families receive pamphlets instead of practical daily cognitive routines."
+        ]
+      },
+      {
+        id: "ch4",
+        badge: "Chapter 4",
+        title: "Expert Consultant & GLG/Advisory Outreach",
+        summary: "Positioning Dr. Lynn A. Fraley's 40+ years of clinical neuropsychology and health psychology leadership for executive advisory boards, GLG/AlphaSights consultations, and corporate keynote seminars.",
+        bullets: [
+          "Highlight 40+ years of neuropsychology expertise translated into practical, jargon-free workplace resilience.",
+          "Target executive advisory networks, corporate HR leadership roundtables, and healthcare innovation panels.",
+          "Convert advisory engagements into ongoing corporate caregiver & return-to-work cognitive workshops."
+        ]
+      },
+      {
+        id: "ch5",
+        badge: "Chapter 5",
+        title: "Discovery Call & Onboarding Framework",
+        summary: "Structured 15-minute partner discovery call and zero-lift onboarding pathway to turn initial introductions into active referral partnerships.",
+        bullets: [
+          "Minutes 0–4: Listen to the partner's #1 post-treatment patient or working-caregiver bottleneck.",
+          "Minutes 5–10: Walk through Everwell's 3-pillar non-clinical framework and 1-page quick-reference guide.",
+          "Minutes 11–15: Confirm pilot referral link or co-hosted 45-minute educational session date."
+        ]
+      }
+    ];
+
+    const SCRIPT_TEMPLATES = {
+      clinic_intro: `Subject: Post-treatment cognitive recovery resource for {{Organization}}
+
+Hi {{FirstName}},
+
+Many integrative health and survivorship leaders in {{Region}} share a common observation: once active medical care ends, patients often hit a wall with persistent brain fog, memory fatigue, and executive overload when returning to work or daily routines.
+
+I’m reaching out on behalf of Dr. Lynn A. Fraley, PhD—a neuropsychologist and health psychologist with over 40 years of clinical and educational experience. Through Everwell (www.drlaf.com), Dr. Fraley provides structured, non-clinical cognitive recovery coaching and caregiver resilience frameworks tailored for {{FocusArea}}.
+
+Would you be open to me sending over a concise 1-page overview of our partner referral pathway for {{Organization}}?
+
+Warm regards,
+Jowie Corrado
+Executive Assistant to Dr. Lynn A. Fraley | Everwell
+www.drlaf.com`,
+
+      uk_corporate: `Subject: Supporting working carers & return-to-work clarity at {{Organization}}
+
+Hi {{FirstName}},
+
+Across {{Region}}, roughly 1 in 3 working carers reduce their hours or step back from career progression because they lack practical strategies to balance work with caring for a loved one with dementia—or while recovering focus after cancer treatment.
+
+On behalf of Dr. Lynn A. Fraley, PhD (neuropsychologist with 40+ years of experience), Everwell (www.drlaf.com) delivers practical, non-clinical workshops and coaching focused on {{FocusArea}}—giving employees clear daily strategies without clinical jargon.
+
+May I share a brief 1-page overview of our corporate wellbeing sessions for {{Organization}}?
+
+Kind regards,
+Jowie Corrado
+Executive Assistant to Dr. Lynn A. Fraley | Everwell
+www.drlaf.com`,
+
+      au_allied: `Subject: Practical {{FocusArea}} workshops for {{Organization}}
+
+Hi {{FirstName}},
+
+Australian health data shows that nearly half of families navigating dementia or post-treatment recovery leave appointments with brochures—but no step-by-step roadmap for daily cognitive stamina.
+
+Led by Dr. Lynn A. Fraley, PhD (40+ years in neuropsychology and health psychology), Everwell (www.drlaf.com) delivers live, interactive online coaching and workshops around {{FocusArea}} during Australian morning hours (9:00 AM–12:00 PM AEST) for teams and networks across {{Region}}.
+
+Would you be open to a brief 15-minute introductory chat next week to explore alignment with {{Organization}}?
+
+Warm regards,
+Jowie Corrado
+Executive Assistant to Dr. Lynn A. Fraley | Everwell
+www.drlaf.com`,
+
+      expert_advisory: `Subject: Neuropsychology & Cognitive Recovery Advisory — Dr. Lynn A. Fraley, PhD
+
+Hi {{FirstName}},
+
+I’m connecting on behalf of Dr. Lynn A. Fraley, PhD—a clinical neuropsychologist and health psychologist with over 40 years of experience specializing in {{FocusArea}}, post-treatment cognitive recovery, and family caregiver resilience (www.drlaf.com).
+
+Given {{Organization}}’s leadership in {{Region}}, we would welcome connecting regarding expert advisory consultations, executive briefings, or educational workshops on cognitive health and workplace retention.
+
+Would you be open to a brief introductory exchange this week?
+
+Best regards,
+Jowie Corrado
+Executive Assistant to Dr. Lynn A. Fraley | Everwell
+www.drlaf.com`,
+
+      discovery_call: `Subject: 15-min Partner Discovery Call — Dr. Lynn A. Fraley & {{Organization}}
+
+Hi {{FirstName}},
+
+Thank you for your interest in collaborating with Everwell (www.drlaf.com). Dr. Lynn A. Fraley would love to connect for a brief 15-minute discovery conversation to learn more about {{Organization}}’s priorities around {{FocusArea}} in {{Region}} and share our zero-lift referral and workshop options.
+
+Do either of these windows suit your schedule?
+• Tuesday between 10:00 AM – 12:00 PM
+• Thursday between 2:00 PM – 4:00 PM
+
+Feel free to reply with what works best and I will send over the calendar invitation right away.
+
+Warm regards,
+Jowie Corrado
+Executive Assistant to Dr. Lynn A. Fraley | Everwell
+www.drlaf.com`
+    };
+
+    const INITIAL_SAMPLE_LEADS = [
+      {
+        id: "ew-us-1",
+        name: "Dr. Elena Vance, PhD",
+        org: "Tampa Integrative Oncology & Survivorship",
+        region: "United States",
+        city: "Tampa, FL",
+        focusArea: "Post-Treatment Cognitive Recovery",
+        email: "e.vance@tampaintegrative.org",
+        stage: "Discovery Call",
+        notes: "Strong interest in Dr. Lynn's non-clinical chemo brain framework for post-discharge patients.",
+        archived: false,
+        archiveReason: "",
+        archivedDate: "",
+        updatedAt: new Date().toISOString()
+      },
+      {
+        id: "ew-us-2",
+        name: "Marcus Holloway, MHA",
+        org: "Southwest Neuro-Rehab & Concussion Network",
+        region: "United States",
+        city: "Phoenix, AZ",
+        focusArea: "Traumatic Stress & TBI Recovery",
+        email: "mholloway@swneurorehab.com",
+        stage: "Follow-Up Sent",
+        notes: "Sent 1-page referral overview; following up on Friday regarding outpatient cognitive coaching.",
+        archived: false,
+        archiveReason: "",
+        archivedDate: "",
+        updatedAt: new Date(Date.now() - 86400000).toISOString()
+      },
+      {
+        id: "ew-us-3",
+        name: "Catherine Brooks, SPHR",
+        org: "Lone Star Corporate Health & HR Alliance",
+        region: "United States",
+        city: "Houston, TX",
+        focusArea: "Working Caregiver & HR Workshops",
+        email: "cbrooks@lonestarhralliance.org",
+        stage: "Active Partner",
+        notes: "Confirmed Q1 live executive webinar for sandwich-generation employee caregivers.",
+        archived: false,
+        archiveReason: "",
+        archivedDate: "",
+        updatedAt: new Date(Date.now() - 2 * 86400000).toISOString()
+      },
+      {
+        id: "ew-us-4",
+        name: "Dr. Nathaniel Price",
+        org: "Pacific Northwest Neuropsychology Collective",
+        region: "United States",
+        city: "Seattle, WA",
+        focusArea: "Expert Advisory & Cognitive Stamina",
+        email: "nprice@pnwneurocollective.org",
+        stage: "Initial Outreach",
+        notes: "Warm regional connection; introduced Everwell's executive function curriculum.",
+        archived: false,
+        archiveReason: "",
+        archivedDate: "",
+        updatedAt: new Date(Date.now() - 3 * 86400000).toISOString()
+      },
+      {
+        id: "ew-uk-1",
+        name: "Claire Kensington",
+        org: "Harley Street Integrative Wellness Partners",
+        region: "United Kingdom",
+        city: "London",
+        focusArea: "Private Oncology & Cognitive Recovery",
+        email: "c.kensington@harleystreetwellness.co.uk",
+        stage: "Discovery Call",
+        notes: "Exploring private survivorship referral pathway for London and South East patients.",
+        archived: false,
+        archiveReason: "",
+        archivedDate: "",
+        updatedAt: new Date(Date.now() - 1 * 86400000).toISOString()
+      },
+      {
+        id: "ew-uk-2",
+        name: "Alistair MacLeod",
+        org: "Midlands Corporate Wellbeing & Carers Forum",
+        region: "United Kingdom",
+        city: "Birmingham",
+        focusArea: "UK Working Carers Resilience",
+        email: "amacleod@midlandscarersforum.co.uk",
+        stage: "Identified",
+        notes: "High regional dementia carer demand; prepare localized UK People & Culture pitch.",
+        archived: false,
+        archiveReason: "",
+        archivedDate: "",
+        updatedAt: new Date(Date.now() - 4 * 86400000).toISOString()
+      },
+      {
+        id: "ew-au-1",
+        name: "Dr. Priya Subramanian",
+        org: "Harbourside Allied Health & Survivorship",
+        region: "Australia",
+        city: "Sydney, NSW",
+        focusArea: "Allied Health Cognitive Stamina",
+        email: "psubramanian@harboursideallied.com.au",
+        stage: "Initial Outreach",
+        notes: "Highlighted 10:00 AM AEST live workshop availability for Sydney allied health cohorts.",
+        archived: false,
+        archiveReason: "",
+        archivedDate: "",
+        updatedAt: new Date(Date.now() - 2 * 86400000).toISOString()
+      },
+      {
+        id: "ew-au-2",
+        name: "Lachlan McAllister",
+        org: "Melbourne Corporate EAP & Wellbeing Group",
+        region: "Australia",
+        city: "Melbourne, VIC",
+        focusArea: "Corporate Carer & Return-to-Work",
+        email: "lmcallister@melbourneeap.com.au",
+        stage: "Follow-Up Sent",
+        notes: "Sent 1-page summary ahead of Q2 corporate wellness calendar review.",
+        archived: false,
+        archiveReason: "",
+        archivedDate: "",
+        updatedAt: new Date(Date.now() - 5 * 86400000).toISOString()
+      },
+      {
+        id: "ew-arch-1",
+        name: "Gregory Thornton",
+        org: "Beacon Senior Living Network",
+        region: "United States",
+        city: "Orlando, FL",
+        focusArea: "Family Dementia Caregiver Support",
+        email: "gthornton@beaconsenior-fl.com",
+        stage: "Follow-Up Sent",
+        notes: "Completed 3-touch sequence; revisit when new memory care wing opens.",
+        archived: true,
+        archiveReason: "Non-Responsive (3-Touch Complete)",
+        archivedDate: "2026-11-18",
+        updatedAt: new Date(Date.now() - 9 * 86400000).toISOString()
+      }
+    ];
+
+    // Application Runtime State
+    let appState = {
+      activeTab: "dashboard",
+      crmRegion: "ALL",
+      crmViewMode: "cards",
+      openChapterId: "ch1",
+      leads: [],
+      playbookNotes: {},
+      logs: [],
+      isCloudConnected: false,
+      db: null
+    };
+
+    // Load cached local data immediately so UI renders instantly
+    function hydrateFromLocalCache() {
+      try {
+        const cachedLeads = localStorage.getItem(LOCAL_LEADS_KEY);
+        const cachedNotes = localStorage.getItem(LOCAL_NOTES_KEY);
+        const cachedLogs = localStorage.getItem(LOCAL_LOGS_KEY);
+
+        appState.leads = cachedLeads ? JSON.parse(cachedLeads) : JSON.parse(JSON.stringify(INITIAL_SAMPLE_LEADS));
+        appState.playbookNotes = cachedNotes ? JSON.parse(cachedNotes) : {};
+        appState.logs = cachedLogs ? JSON.parse(cachedLogs) : [
+          { id: "log-1", text: "Everwell Partner & Outreach Portal (www.drlaf.com) initialized by Jowie Corrado.", time: "Today" },
+          { id: "log-2", text: "Discovery Call scheduled with Dr. Elena Vance (Tampa Integrative Oncology).", time: "Today" },
+          { id: "log-3", text: "Active Partner agreement finalized with Catherine Brooks (Houston, TX).", time: "2 days ago" }
+        ];
+      } catch (e) {
+        appState.leads = JSON.parse(JSON.stringify(INITIAL_SAMPLE_LEADS));
+        appState.playbookNotes = {};
+        appState.logs = [];
+      }
+    }
+
+    function saveToLocalCache() {
+      localStorage.setItem(LOCAL_LEADS_KEY, JSON.stringify(appState.leads));
+      localStorage.setItem(LOCAL_NOTES_KEY, JSON.stringify(appState.playbookNotes));
+      localStorage.setItem(LOCAL_LOGS_KEY, JSON.stringify(appState.logs));
+    }
+
+    function addActivityLog(text) {
+      appState.logs.unshift({
+        id: "log-" + Date.now(),
+        text,
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      });
+      if (appState.logs.length > 20) appState.logs.pop();
+      saveToLocalCache();
+    }
+
+    function setCloudStatusUI(connected, labelText) {
+      appState.isCloudConnected = connected;
+      const dot = document.getElementById("cloud-status-dot");
+      const txt = document.getElementById("cloud-status-text");
+      if (connected) {
+        dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400";
+        txt.textContent = labelText || "Live Cloud Sync: new-amplified-portal";
+      } else {
+        dot.className = "w-2.5 h-2.5 rounded-full bg-amber-300";
+        txt.textContent = labelText || "Local Preview Mode";
+      }
+    }
+
+    // Initialize Firebase Cloud Firestore + Realtime Listeners
+    function initCloudSync() {
+      try {
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        appState.db = db;
+
+        // Subscribe to `everwell_leads`
+        onSnapshot(
+          collection(db, "everwell_leads"),
+          (snapshot) => {
+            setCloudStatusUI(true, "Live Cloud Sync: new-amplified-portal");
+            const seedBtn = document.getElementById("seed-cloud-btn");
+
+            if (snapshot.empty) {
+              // Keep local sample leads visible in preview and offer one-click cloud seed
+              seedBtn.classList.remove("hidden");
+              refreshAllViews();
+              return;
+            }
+
+            seedBtn.classList.add("hidden");
+            const cloudLeads = [];
+            snapshot.forEach((docSnap) => {
+              cloudLeads.push({ id: docSnap.id, ...docSnap.data() });
+            });
+            cloudLeads.sort((a, b) => (b.updatedAt || "").localeCompare(a.updatedAt || ""));
+            appState.leads = cloudLeads;
+            saveToLocalCache();
+            refreshAllViews();
+          },
+          (error) => {
+            console.warn("Firestore listener fallback to Local Preview Mode:", error.message);
+            setCloudStatusUI(false, "Local Preview Mode");
+            document.getElementById("seed-cloud-btn").classList.add("hidden");
+            refreshAllViews();
+          }
+        );
+
+        // Subscribe to `everwell_playbook_notes`
+        onSnapshot(
+          collection(db, "everwell_playbook_notes"),
+          (snapshot) => {
+            const notesMap = {};
+            snapshot.forEach((docSnap) => {
+              notesMap[docSnap.id] = docSnap.data().note || "";
+            });
+            appState.playbookNotes = notesMap;
+            saveToLocalCache();
+            if (appState.activeTab === "playbook") renderPlaybookAccordion();
+          },
+          () => {
+            // Silent fallback to local cache if rules restrict collection
+          }
+        );
+      } catch (err) {
+        console.warn("Firebase init fallback:", err);
+        setCloudStatusUI(false, "Local Preview Mode");
+        refreshAllViews();
+      }
+    }
+
+    // Seed sample leads into Firestore if database is empty
+    window.seedInitialLeadsToCloud = async function () {
+      if (!appState.db) {
+        showToast("Cloud database unavailable — running in Local Preview Mode.", "terracotta");
+        return;
+      }
+      try {
+        for (const lead of INITIAL_SAMPLE_LEADS) {
+          await setDoc(doc(appState.db, "everwell_leads", lead.id), lead);
+        }
+        addActivityLog("Seeded 9 initial Everwell partner leads into Firestore (new-amplified-portal).");
+        showToast("Sample leads synced to Firestore!", "sage");
+      } catch (err) {
+        console.error(err);
+        showToast("Firestore write blocked by security rules. Using Local Preview Mode.", "terracotta");
+      }
+    };
+
+    // Persist Lead (Create or Full Save)
+    async function persistLead(leadObj) {
+      leadObj.updatedAt = new Date().toISOString();
+      const idx = appState.leads.findIndex((l) => l.id === leadObj.id);
+      if (idx >= 0) appState.leads[idx] = leadObj;
+      else appState.leads.unshift(leadObj);
+
+      saveToLocalCache();
+      refreshAllViews();
+
+      if (appState.isCloudConnected && appState.db) {
+        try {
+          await setDoc(doc(appState.db, "everwell_leads", leadObj.id), leadObj);
+        } catch (err) {
+          console.warn("Firestore setDoc fallback:", err.message);
+        }
+      }
+    }
+
+    // Partial Update Lead (`updateDoc` with fallback)
+    async function patchLead(leadId, partialFields) {
+      partialFields.updatedAt = new Date().toISOString();
+      const idx = appState.leads.findIndex((l) => l.id === leadId);
+      if (idx >= 0) {
+        appState.leads[idx] = { ...appState.leads[idx], ...partialFields };
+      }
+      saveToLocalCache();
+      refreshAllViews();
+
+      if (appState.isCloudConnected && appState.db) {
+        try {
+          await updateDoc(doc(appState.db, "everwell_leads", leadId), partialFields);
+        } catch (err) {
+          console.warn("Firestore updateDoc fallback:", err.message);
+        }
+      }
+    }
+
+    // Delete Lead Permanently (`deleteDoc`)
+    window.permanentlyDeleteLead = async function (leadId) {
+      const target = appState.leads.find((l) => l.id === leadId);
+      appState.leads = appState.leads.filter((l) => l.id !== leadId);
+      saveToLocalCache();
+      refreshAllViews();
+      if (target) addActivityLog(`Permanently deleted archived contact: ${target.name} (${target.org}).`);
+      showToast("Archived record removed", "charcoal");
+
+      if (appState.isCloudConnected && appState.db) {
+        try {
+          await deleteDoc(doc(appState.db, "everwell_leads", leadId));
+        } catch (err) {
+          console.warn("Firestore deleteDoc fallback:", err.message);
+        }
+      }
+    };
+
+    // Toast Helper
+    function showToast(message, variant = "sage") {
+      const stack = document.getElementById("toast-stack");
+      const colors = {
+        sage: "bg-everwell-sage text-white border-everwell-sageHover",
+        terracotta: "bg-everwell-terracotta text-white border-everwell-terracottaHover",
+        charcoal: "bg-everwell-charcoal text-white border-slate-700"
+      };
+      const el = document.createElement("div");
+      el.className = `px-4 py-2.5 rounded-xl shadow-lg border text-xs font-semibold flex items-center gap-2 transition-all ${colors[variant] || colors.sage}`;
+      el.textContent = message;
+      stack.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }
+
+    // -----------------------------------------------------------------------
+    // NAVIGATION TABS
+    // -----------------------------------------------------------------------
+    window.switchMainTab = function (tabName) {
+      appState.activeTab = tabName;
+      document.querySelectorAll(".nav-tab-btn").forEach((btn) => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = active
+          ? "nav-tab-btn px-4 py-2 rounded-xl bg-everwell-sage text-white flex items-center gap-2 transition shadow-xs"
+          : "nav-tab-btn px-4 py-2 rounded-xl text-everwell-charcoal hover:bg-everwell-sageLight flex items-center gap-2 transition";
+      });
+      document.querySelectorAll(".module-view").forEach((sec) => sec.classList.add("hidden"));
+      document.getElementById("tab-" + tabName).classList.remove("hidden");
+      refreshAllViews();
+    };
+
+    // -----------------------------------------------------------------------
+    // 1. EXECUTIVE PROGRESS DASHBOARD
+    // -----------------------------------------------------------------------
+    function renderDashboard() {
+      const active = appState.leads.filter((l) => !l.archived);
+      const qualified = active.filter((l) => ["Follow-Up Sent", "Discovery Call", "Active Partner"].includes(l.stage)).length;
+      const discoveryCalls = active.filter((l) => l.stage === "Discovery Call").length;
+      const activePartners = active.filter((l) => l.stage === "Active Partner").length;
+
+      const kpis = [
+        { label: "Total Active Leads", value: active.length, sub: "Across US, UK & Australia", icon: "users", color: "text-everwell-sage", bg: "bg-white" },
+        { label: "Qualified Partners", value: qualified, sub: "Engaged / Follow-Up / Active", icon: "check-circle-2", color: "text-everwell-terracotta", bg: "bg-white" },
+        { label: "Discovery Calls Scheduled", value: discoveryCalls, sub: "15-min partner briefings", icon: "calendar-check", color: "text-amber-700", bg: "bg-white" },
+        { label: "Active Referral Partners", value: activePartners, sub: "Live referral & workshop hubs", icon: "handshake", color: "text-everwell-sage", bg: "bg-everwell-sageLight/60" }
+      ];
+
+      document.getElementById("kpi-cards-grid").innerHTML = kpis.map((k) => `
+        <div class="${k.bg} p-5 rounded-2xl border border-everwell-border shadow-xs flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500">${k.label}</span>
+            <i data-lucide="${k.icon}" class="w-4 h-4 ${k.color}"></i>
+          </div>
+          <p class="font-serif-display text-4xl font-bold ${k.color} mt-2">${k.value}</p>
+          <p class="text-[11px] text-slate-500 mt-1">${k.sub}</p>
+        </div>
+      `).join("");
+
+      // Regional Breakdown (US, UK, Australia)
+      const totalActive = Math.max(active.length, 1);
+      const regions = [
+        { name: "United States", tag: "Primary Market", count: active.filter((l) => l.region === "United States").length, bar: "bg-everwell-sage" },
+        { name: "United Kingdom", tag: "UK Feasibility", count: active.filter((l) => l.region === "United Kingdom").length, bar: "bg-everwell-terracotta" },
+        { name: "Australia", tag: "AU Feasibility", count: active.filter((l) => l.region === "Australia").length, bar: "bg-everwell-charcoal" }
+      ];
+
+      document.getElementById("regional-breakdown-container").innerHTML = regions.map((r) => {
+        const pct = Math.round((r.count / totalActive) * 100);
+        return `
+          <div class="p-3.5 rounded-xl bg-everwell-cream border border-everwell-border space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <div>
+                <span class="font-bold text-everwell-charcoal text-sm">${r.name}</span>
+                <span class="ml-2 text-[11px] px-2 py-0.5 rounded-full bg-white border border-everwell-border text-slate-600">${r.tag}</span>
+              </div>
+              <button onclick="jumpToCrmRegion('${r.name}')" class="font-bold text-everwell-sage hover:underline">
+                ${r.count} leads (${pct}%) →
+              </button>
+            </div>
+            <div class="w-full h-2.5 bg-everwell-sand rounded-full overflow-hidden">
+              <div class="${r.bar} h-full rounded-full transition-all" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Stage Funnel Visualization
+      const stageColors = {
+        "Identified": "bg-slate-500",
+        "Initial Outreach": "bg-sky-600",
+        "Follow-Up Sent": "bg-amber-600",
+        "Discovery Call": "bg-everwell-terracotta",
+        "Active Partner": "bg-everwell-sage"
+      };
+
+      document.getElementById("stage-funnel-container").innerHTML = STAGES.map((stage) => {
+        const count = active.filter((l) => l.stage === stage).length;
+        const pct = Math.round((count / totalActive) * 100);
+        return `
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1">
+              <span class="text-everwell-charcoal">${stage}</span>
+              <span class="text-slate-600">${count} (${pct}%)</span>
+            </div>
+            <div class="w-full h-2.5 bg-everwell-sand rounded-full overflow-hidden">
+              <div class="${stageColors[stage]} h-full rounded-full transition-all" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Recent Outreach Activity Log
+      document.getElementById("activity-log-feed").innerHTML = appState.logs.length
+        ? appState.logs.slice(0, 7).map((entry) => `
+            <div class="py-3 flex items-start justify-between gap-4 text-xs">
+              <div class="flex items-start gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-everwell-terracotta mt-1.5 shrink-0"></span>
+                <p class="text-slate-700 font-medium">${entry.text}</p>
+              </div>
+              <span class="text-[11px] text-slate-400 shrink-0">${entry.time}</span>
+            </div>
+          `).join("")
+        : `<p class="text-xs text-slate-400 italic py-4">No outreach activity logged yet.</p>`;
+    }
+
+    window.jumpToCrmRegion = function (regionName) {
+      appState.crmRegion = regionName;
+      switchMainTab("crm");
+    };
+
+    // -----------------------------------------------------------------------
+    // 2. MULTI-REGION PARTNER & LEAD CRM
+    // -----------------------------------------------------------------------
+    window.setCrmRegion = function (region) {
+      appState.crmRegion = region;
+      renderCrmLeads();
+    };
+
+    window.setCrmViewMode = function (mode) {
+      appState.crmViewMode = mode;
+      const cardsBtn = document.getElementById("crm-mode-cards");
+      const tableBtn = document.getElementById("crm-mode-table");
+      if (mode === "cards") {
+        cardsBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-everwell-sage text-white flex items-center gap-1.5 transition";
+        tableBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-everwell-charcoal hover:bg-white/70 flex items-center gap-1.5 transition";
+      } else {
+        tableBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-everwell-sage text-white flex items-center gap-1.5 transition";
+        cardsBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-everwell-charcoal hover:bg-white/70 flex items-center gap-1.5 transition";
+      }
+      renderCrmLeads();
+    };
+
+    function getStagePillClasses(stage) {
+      const map = {
+        "Identified": "bg-slate-100 text-slate-700 border-slate-200",
+        "Initial Outreach": "bg-sky-50 text-sky-700 border-sky-200",
+        "Follow-Up Sent": "bg-amber-50 text-amber-800 border-amber-200",
+        "Discovery Call": "bg-everwell-terracottaLight text-everwell-terracotta border-everwell-terracotta/30",
+        "Active Partner": "bg-everwell-sage text-white border-everwell-sage"
+      };
+      return map[stage] || "bg-slate-100 text-slate-700 border-slate-200";
+    }
+
+    window.renderCrmLeads = function () {
+      const active = appState.leads.filter((l) => !l.archived);
+
+      // Update regional filter buttons & badges
+      const counts = {
+        ALL: active.length,
+        US: active.filter((l) => l.region === "United States").length,
+        UK: active.filter((l) => l.region === "United Kingdom").length,
+        AU: active.filter((l) => l.region === "Australia").length
+      };
+      document.getElementById("crm-count-ALL").textContent = counts.ALL;
+      document.getElementById("crm-count-US").textContent = counts.US;
+      document.getElementById("crm-count-UK").textContent = counts.UK;
+      document.getElementById("crm-count-AU").textContent = counts.AU;
+
+      document.querySelectorAll(".crm-region-btn").forEach((btn) => {
+        const isCurrent = btn.dataset.region === appState.crmRegion;
+        btn.className = isCurrent
+          ? "crm-region-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-everwell-sage text-white flex items-center gap-2 transition"
+          : "crm-region-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-everwell-sand text-everwell-charcoal hover:bg-everwell-sageLight flex items-center gap-2 transition";
+      });
+
+      // Region-scoped leads
+      const regionLeads = appState.crmRegion === "ALL"
+        ? active
+        : active.filter((l) => l.region === appState.crmRegion);
+
+      // Populate dynamic City/Market filter dropdown
+      const citySel = document.getElementById("crm-city-filter");
+      const prevCity = citySel.value;
+      const cities = Array.from(new Set(regionLeads.map((l) => l.city).filter(Boolean))).sort();
+      citySel.innerHTML = `<option value="">All Cities / Markets</option>` +
+        cities.map((c) => `<option value="${c}" ${prevCity === c ? "selected" : ""}>${c}</option>`).join("");
+
+      const q = document.getElementById("crm-search").value.toLowerCase();
+      const stageFilter = document.getElementById("crm-stage-filter").value;
+
+      const filtered = regionLeads.filter((l) => {
+        if (stageFilter && l.stage !== stageFilter) return false;
+        if (prevCity && l.city !== prevCity) return false;
+        if (q) {
+          const hay = `${l.name} ${l.org} ${l.region} ${l.city} ${l.focusArea} ${l.notes || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const container = document.getElementById("crm-leads-container");
+      if (!filtered.length) {
+        container.innerHTML = `
+          <div class="bg-white p-12 rounded-2xl border border-everwell-border text-center space-y-2">
+            <p class="font-serif-display text-2xl font-bold text-everwell-sage">No partner leads match this filter</p>
+            <p class="text-xs text-slate-500">Clear your filters or click "+ Add Partner Lead" to add a new contact.</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (appState.crmViewMode === "cards") {
+        container.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${filtered.map((l) => `
+              <div class="bg-white p-5 rounded-2xl border border-everwell-border shadow-xs flex flex-col justify-between space-y-4">
+                <div class="space-y-2.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <span class="px-2.5 py-0.5 rounded-full bg-everwell-sageLight text-everwell-sage text-[11px] font-bold">${l.region}</span>
+                      <span class="text-xs font-medium text-slate-500">${l.city}</span>
+                    </div>
+                    <!-- Inline Stage Selector -->
+                    <select onchange="handleInlineStageChange('${l.id}', this.value)"
+                      class="px-2.5 py-1 rounded-xl border text-xs font-semibold ${getStagePillClasses(l.stage)}">
+                      ${STAGES.map((s) => `<option value="${s}" ${l.stage === s ? "selected" : ""}>${s}</option>`).join("")}
+                    </select>
+                  </div>
+
+                  <div>
+                    <h3 class="font-serif-display text-2xl font-bold text-everwell-charcoal">${l.name}</h3>
+                    <p class="text-xs font-bold text-everwell-sage">${l.org}</p>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-2 text-xs">
+                    <span class="px-2.5 py-1 rounded-lg bg-everwell-terracottaLight text-everwell-terracotta font-semibold">${l.focusArea}</span>
+                    ${l.email ? `<a href="mailto:${l.email}" class="text-slate-500 hover:text-everwell-sage underline">${l.email}</a>` : ""}
+                  </div>
+
+                  <!-- Quick-Note Editor -->
+                  <div class="pt-1">
+                    <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Quick Note (Auto-Saves)</label>
+                    <textarea rows="2" onblur="handleQuickNoteSave('${l.id}', this.value)"
+                      placeholder="Type outreach note..."
+                      class="w-full p-2.5 rounded-xl bg-everwell-cream border border-everwell-border text-xs text-slate-700 focus:ring-2 focus:ring-everwell-sage outline-none">${l.notes || ""}</textarea>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-everwell-border">
+                  <button onclick="sendLeadToScriptGenerator('${l.id}')"
+                    class="px-3 py-1.5 rounded-xl bg-everwell-sage hover:bg-everwell-sageHover text-white text-xs font-semibold flex items-center gap-1.5 transition">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Use in Script Generator
+                  </button>
+                  <div class="flex items-center gap-1.5">
+                    <button onclick="openEditLeadModal('${l.id}')"
+                      class="px-3 py-1.5 rounded-xl border border-everwell-border hover:bg-everwell-sand text-xs font-semibold flex items-center gap-1">
+                      <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> Edit
+                    </button>
+                    <button onclick="openArchiveModal('${l.id}')"
+                      class="px-3 py-1.5 rounded-xl border border-everwell-border hover:bg-amber-50 text-amber-800 text-xs font-semibold flex items-center gap-1">
+                      <i data-lucide="archive" class="w-3.5 h-3.5"></i> Archive Lead
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-everwell-border shadow-xs overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-everwell-sand text-everwell-charcoal border-b border-everwell-border uppercase text-[11px] tracking-wider">
+                  <th class="p-3.5">Contact & Organization</th>
+                  <th class="p-3.5">Region & City</th>
+                  <th class="p-3.5">Focus Area</th>
+                  <th class="p-3.5">Stage</th>
+                  <th class="p-3.5">Quick Note</th>
+                  <th class="p-3.5 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-everwell-border">
+                ${filtered.map((l) => `
+                  <tr class="hover:bg-everwell-cream/80 transition align-top">
+                    <td class="p-3.5">
+                      <p class="font-bold text-everwell-charcoal text-sm">${l.name}</p>
+                      <p class="font-semibold text-everwell-sage">${l.org}</p>
+                      ${l.email ? `<p class="text-[11px] text-slate-500 mt-0.5">${l.email}</p>` : ""}
+                    </td>
+                    <td class="p-3.5 whitespace-nowrap">
+                      <span class="px-2 py-0.5 rounded-full bg-everwell-sageLight font-bold text-everwell-sage">${l.region}</span>
+                      <span class="block text-slate-600 mt-1">${l.city}</span>
+                    </td>
+                    <td class="p-3.5">
+                      <span class="px-2.5 py-1 rounded-lg bg-everwell-terracottaLight text-everwell-terracotta font-semibold inline-block">${l.focusArea}</span>
+                    </td>
+                    <td class="p-3.5">
+                      <select onchange="handleInlineStageChange('${l.id}', this.value)"
+                        class="px-2.5 py-1.5 rounded-xl border text-xs font-semibold ${getStagePillClasses(l.stage)}">
+                        ${STAGES.map((s) => `<option value="${s}" ${l.stage === s ? "selected" : ""}>${s}</option>`).join("")}
+                      </select>
+                    </td>
+                    <td class="p-3.5 min-w-[200px]">
+                      <input type="text" value="${(l.notes || "").replace(/"/g, "&quot;")}"
+                        onblur="handleQuickNoteSave('${l.id}', this.value)"
+                        placeholder="Add quick note..."
+                        class="w-full px-2.5 py-1.5 rounded-lg border border-everwell-border bg-everwell-cream text-xs" />
+                    </td>
+                    <td class="p-3.5 text-right whitespace-nowrap space-x-1">
+                      <button onclick="sendLeadToScriptGenerator('${l.id}')" title="Generate Script"
+                        class="px-2.5 py-1.5 rounded-lg bg-everwell-sage hover:bg-everwell-sageHover text-white font-semibold inline-flex items-center gap-1">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Script
+                      </button>
+                      <button onclick="openEditLeadModal('${l.id}')" title="Edit Lead"
+                        class="px-2.5 py-1.5 rounded-lg border border-everwell-border hover:bg-everwell-sand font-semibold inline-flex items-center gap-1">
+                        <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> Edit
+                      </button>
+                      <button onclick="openArchiveModal('${l.id}')" title="Archive Lead"
+                        class="px-2.5 py-1.5 rounded-lg border border-everwell-border hover:bg-amber-50 text-amber-800 font-semibold inline-flex items-center gap-1">
+                        <i data-lucide="archive" class="w-3.5 h-3.5"></i> Archive
+                      </button>
+                    </td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+      lucide.createIcons();
+    };
+
+    window.handleInlineStageChange = async function (leadId, newStage) {
+      const lead = appState.leads.find((l) => l.id === leadId);
+      if (!lead) return;
+      await patchLead(leadId, { stage: newStage });
+      addActivityLog(`Updated ${lead.name} (${lead.org}) stage to "${newStage}".`);
+      showToast(`Stage updated to "${newStage}"`, "sage");
+    };
+
+    window.handleQuickNoteSave = async function (leadId, newNote) {
+      const lead = appState.leads.find((l) => l.id === leadId);
+      if (!lead || (lead.notes || "") === newNote.trim()) return;
+      await patchLead(leadId, { notes: newNote.trim() });
+      addActivityLog(`Updated quick note for ${lead.name} (${lead.org}).`);
+      showToast("Quick note saved!", "sage");
+    };
+
+    // Add / Edit Partner Lead Modal
+    window.openAddLeadModal = function () {
+      document.getElementById("lead-modal-title").textContent = "+ Add Partner Lead";
+      document.getElementById("lead-form").reset();
+      document.getElementById("field-lead-id").value = "";
+      if (appState.crmRegion !== "ALL") {
+        document.getElementById("field-lead-region").value = appState.crmRegion;
+      }
+      document.getElementById("lead-modal").classList.remove("hidden");
+    };
+
+    window.openEditLeadModal = function (leadId) {
+      const lead = appState.leads.find((l) => l.id === leadId);
+      if (!lead) return;
+      document.getElementById("lead-modal-title").textContent = "Edit Partner Lead";
+      document.getElementById("field-lead-id").value = lead.id;
+      document.getElementById("field-lead-name").value = lead.name;
+      document.getElementById("field-lead-org").value = lead.org;
+      document.getElementById("field-lead-region").value = lead.region;
+      document.getElementById("field-lead-city").value = lead.city;
+      document.getElementById("field-lead-stage").value = lead.stage;
+      document.getElementById("field-lead-focus").value = lead.focusArea;
+      document.getElementById("field-lead-email").value = lead.email || "";
+      document.getElementById("field-lead-notes").value = lead.notes || "";
+      document.getElementById("lead-modal").classList.remove("hidden");
+    };
+
+    window.closeLeadModal = function () {
+      document.getElementById("lead-modal").classList.add("hidden");
+    };
+
+    document.getElementById("lead-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const existingId = document.getElementById("field-lead-id").value;
+      const existing = existingId ? appState.leads.find((l) => l.id === existingId) : null;
+
+      const leadData = {
+        id: existingId || "ew-" + Date.now(),
+        name: document.getElementById("field-lead-name").value.trim(),
+        org: document.getElementById("field-lead-org").value.trim(),
+        region: document.getElementById("field-lead-region").value,
+        city: document.getElementById("field-lead-city").value.trim(),
+        stage: document.getElementById("field-lead-stage").value,
+        focusArea: document.getElementById("field-lead-focus").value.trim(),
+        email: document.getElementById("field-lead-email").value.trim(),
+        notes: document.getElementById("field-lead-notes").value.trim(),
+        archived: existing ? existing.archived : false,
+        archiveReason: existing ? existing.archiveReason : "",
+        archivedDate: existing ? existing.archivedDate : ""
+      };
+
+      await persistLead(leadData);
+      addActivityLog(
+        existingId
+          ? `Edited partner lead ${leadData.name} (${leadData.org}).`
+          : `Added new partner lead ${leadData.name} (${leadData.org}) in ${leadData.region}.`
+      );
+      closeLeadModal();
+      showToast(existingId ? "Partner lead updated!" : "New partner lead added!", "sage");
+    });
+
+    // Archive Lead Modal
+    window.openArchiveModal = function (leadId) {
+      const lead = appState.leads.find((l) => l.id === leadId);
+      if (!lead) return;
+      document.getElementById("archive-lead-id").value = lead.id;
+      document.getElementById("archive-lead-label").textContent = `${lead.name} (${lead.org})`;
+      document.getElementById("archive-modal").classList.remove("hidden");
+    };
+
+    window.closeArchiveModal = function () {
+      document.getElementById("archive-modal").classList.add("hidden");
+    };
+
+    document.getElementById("archive-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = document.getElementById("archive-lead-id").value;
+      const reason = document.getElementById("archive-reason-input").value;
+      const lead = appState.leads.find((l) => l.id === id);
+      if (lead) {
+        const archivedDate = new Date().toISOString().split("T")[0];
+        await patchLead(id, {
+          archived: true,
+          archiveReason: reason,
+          archivedDate
+        });
+        addActivityLog(`Archived ${lead.name} (${lead.org}) — Reason: ${reason}.`);
+        showToast("Lead moved to Archive Vault", "terracotta");
+      }
+      closeArchiveModal();
+    });
+
+    // -----------------------------------------------------------------------
+    // 3. 5-CHAPTER STRATEGIC PLAYBOOK & SCRIPT GENERATOR
+    // -----------------------------------------------------------------------
+    function renderPlaybookAccordion() {
+      const container = document.getElementById("playbook-accordion-container");
+      container.innerHTML = PLAYBOOK_CHAPTERS.map((ch) => {
+        const isOpen = appState.openChapterId === ch.id;
+        const savedNote = appState.playbookNotes[ch.id] || "";
+        return `
+          <div class="bg-white rounded-2xl border ${isOpen ? "border-everwell-sage shadow-xs" : "border-everwell-border"} overflow-hidden transition">
+            <button onclick="toggleChapterAccordion('${ch.id}')"
+              class="w-full p-5 text-left flex items-center justify-between gap-4 ${isOpen ? "bg-everwell-sageLight/45" : "hover:bg-everwell-cream"} transition">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-everwell-terracotta">${ch.badge}</span>
+                <h3 class="font-serif-display text-xl sm:text-2xl font-bold text-everwell-sage mt-0.5">${ch.title}</h3>
+              </div>
+              <div class="w-8 h-8 rounded-full bg-white border border-everwell-border flex items-center justify-center shrink-0">
+                <i data-lucide="${isOpen ? "chevron-up" : "chevron-down"}" class="w-4 h-4 text-everwell-sage"></i>
+              </div>
+            </button>
+
+            ${isOpen ? `
+              <div class="p-5 border-t border-everwell-border space-y-4 text-xs sm:text-sm">
+                <p class="text-slate-700 leading-relaxed">${ch.summary}</p>
+                <div class="p-4 rounded-xl bg-everwell-cream border border-everwell-border space-y-2">
+                  <p class="text-xs font-bold uppercase tracking-wider text-everwell-sage">Strategic Execution Pillars</p>
+                  <ul class="list-disc pl-4 space-y-1.5 text-xs text-slate-700">
+                    ${ch.bullets.map((b) => `<li>${b}</li>`).join("")}
+                  </ul>
+                </div>
+
+                <!-- Cloud-Synced Chapter Strategy Notes -->
+                <div class="pt-1 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <label class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Team Strategy Notes (${ch.badge})</label>
+                    <button onclick="savePlaybookChapterNote('${ch.id}')"
+                      class="px-3 py-1 rounded-lg bg-everwell-sage hover:bg-everwell-sageHover text-white text-[11px] font-semibold transition">
+                      Save Chapter Note
+                    </button>
+                  </div>
+                  <textarea id="pb-note-${ch.id}" rows="2" placeholder="Record team strategy notes or regional priorities for ${ch.badge}..."
+                    class="w-full p-2.5 rounded-xl border border-everwell-border bg-everwell-cream text-xs text-slate-700 focus:ring-2 focus:ring-everwell-sage outline-none">${savedNote}</textarea>
+                </div>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+      lucide.createIcons();
+    }
+
+    window.toggleChapterAccordion = function (chId) {
+      appState.openChapterId = chId;
+      renderPlaybookAccordion();
+    };
+
+    window.savePlaybookChapterNote = async function (chId) {
+      const textarea = document.getElementById("pb-note-" + chId);
+      if (!textarea) return;
+      const noteText = textarea.value.trim();
+      appState.playbookNotes[chId] = noteText;
+      saveToLocalCache();
+      addActivityLog(`Saved team playbook note on ${chId.toUpperCase()}.`);
+      showToast("Playbook note saved!", "sage");
+
+      if (appState.isCloudConnected && appState.db) {
+        try {
+          await setDoc(doc(appState.db, "everwell_playbook_notes", chId), {
+            note: noteText,
+            updatedAt: new Date().toISOString()
+          });
+        } catch (err) {
+          console.warn("Firestore playbook note fallback:", err.message);
+        }
+      }
+    };
+
+    window.updateScriptPreview = function () {
+      const tplKey = document.getElementById("script-template-selector").value;
+      const firstName = document.getElementById("merge-firstname").value.trim() || "{{FirstName}}";
+      const organization = document.getElementById("merge-organization").value.trim() || "{{Organization}}";
+      const region = document.getElementById("merge-region").value.trim() || "{{Region}}";
+      const focusArea = document.getElementById("merge-focusarea").value.trim() || "{{FocusArea}}";
+
+      const rendered = SCRIPT_TEMPLATES[tplKey]
+        .replace(/{{FirstName}}/g, firstName)
+        .replace(/{{Organization}}/g, organization)
+        .replace(/{{Region}}/g, region)
+        .replace(/{{FocusArea}}/g, focusArea);
+
+      document.getElementById("script-preview-box").textContent = rendered;
+      document.getElementById("script-length-meta").textContent = `${rendered.length} chars`;
+    };
+
+    window.sendLeadToScriptGenerator = function (leadId) {
+      const lead = appState.leads.find((l) => l.id === leadId);
+      if (!lead) return;
+      const firstToken = lead.name.startsWith("Dr.")
+        ? lead.name.split(" ").slice(0, 2).join(" ")
+        : lead.name.split(" ")[0];
+
+      document.getElementById("merge-firstname").value = firstToken;
+      document.getElementById("merge-organization").value = lead.org;
+      document.getElementById("merge-region").value = `${lead.city} (${lead.region})`;
+      document.getElementById("merge-focusarea").value = lead.focusArea;
+
+      if (lead.region === "United Kingdom") {
+        document.getElementById("script-template-selector").value = "uk_corporate";
+      } else if (lead.region === "Australia") {
+        document.getElementById("script-template-selector").value = "au_allied";
+      } else if (lead.stage === "Discovery Call") {
+        document.getElementById("script-template-selector").value = "discovery_call";
+      } else {
+        document.getElementById("script-template-selector").value = "clinic_intro";
+      }
+
+      switchMainTab("playbook");
+      updateScriptPreview();
+      showToast(`Loaded ${lead.name} into Script Generator`, "sage");
+    };
+
+    window.copyGeneratedScript = function () {
+      const text = document.getElementById("script-preview-box").textContent;
+      const tempArea = document.createElement("textarea");
+      tempArea.value = text;
+      tempArea.style.position = "fixed";
+      tempArea.style.left = "-9999px";
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand("copy");
+      } catch (err) {
+        console.warn("Copy fallback:", err);
+      }
+      document.body.removeChild(tempArea);
+
+      const btn = document.getElementById("copy-script-button");
+      btn.innerHTML = '<i data-lucide="check" class="w-4 h-4"></i> Copied to Clipboard!';
+      lucide.createIcons();
+      addActivityLog("Copied personalized outreach script for " + document.getElementById("merge-organization").value + ".");
+      showToast("Script copied to clipboard!", "sage");
+      setTimeout(() => {
+        btn.innerHTML = '<i data-lucide="copy" class="w-4 h-4"></i> Copy Script';
+        lucide.createIcons();
+      }, 2000);
+    };
+
+    // -----------------------------------------------------------------------
+    // 4. ARCHIVE VAULT
+    // -----------------------------------------------------------------------
+    window.renderArchiveVault = function () {
+      const q = document.getElementById("archive-search").value.toLowerCase();
+      const reg = document.getElementById("archive-region-filter").value;
+
+      const archived = appState.leads.filter((l) => {
+        if (!l.archived) return false;
+        if (reg && l.region !== reg) return false;
+        if (q && !`${l.name} ${l.org} ${l.city} ${l.archiveReason}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const container = document.getElementById("archive-vault-container");
+      if (!archived.length) {
+        container.innerHTML = `
+          <div class="bg-white p-12 rounded-2xl border border-everwell-border text-center space-y-2">
+            <p class="font-serif-display text-2xl font-bold text-everwell-sage">Archive Vault is empty</p>
+            <p class="text-xs text-slate-500">Archived contacts from the Multi-Region Partner CRM will appear here with reason tags and restore controls.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="bg-white rounded-2xl border border-everwell-border shadow-xs overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-everwell-sand text-everwell-charcoal border-b border-everwell-border uppercase text-[11px] tracking-wider">
+                <th class="p-3.5">Contact & Organization</th>
+                <th class="p-3.5">Region & City</th>
+                <th class="p-3.5">Archive Date</th>
+                <th class="p-3.5">Reason Tag</th>
+                <th class="p-3.5 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-everwell-border">
+              ${archived.map((l) => `
+                <tr class="hover:bg-everwell-cream/80 transition">
+                  <td class="p-3.5">
+                    <p class="font-bold text-everwell-charcoal text-sm">${l.name}</p>
+                    <p class="font-semibold text-everwell-sage">${l.org}</p>
+                  </td>
+                  <td class="p-3.5">
+                    <span class="px-2 py-0.5 rounded-full bg-everwell-sageLight font-bold text-everwell-sage">${l.region}</span>
+                    <span class="ml-1 text-slate-600">${l.city}</span>
+                  </td>
+                  <td class="p-3.5 text-slate-600">${l.archivedDate || "—"}</td>
+                  <td class="p-3.5">
+                    <span class="px-2.5 py-1 rounded-full bg-everwell-terracottaLight text-everwell-terracotta border border-everwell-terracotta/30 font-semibold text-[11px]">
+                      ${l.archiveReason || "Archived"}
+                    </span>
+                  </td>
+                  <td class="p-3.5 text-right whitespace-nowrap space-x-1.5">
+                    <button onclick="restoreToPipeline('${l.id}')"
+                      class="px-3 py-1.5 rounded-xl bg-everwell-sage hover:bg-everwell-sageHover text-white font-semibold inline-flex items-center gap-1 transition">
+                      <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Restore to Pipeline
+                    </button>
+                    <button onclick="permanentlyDeleteLead('${l.id}')"
+                      class="px-3 py-1.5 rounded-xl border border-red-200 hover:bg-red-50 text-red-700 font-semibold inline-flex items-center gap-1 transition">
+                      <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Delete
+                    </button>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+      lucide.createIcons();
+    };
+
+    window.restoreToPipeline = async function (leadId) {
+      const lead = appState.leads.find((l) => l.id === leadId);
+      if (!lead) return;
+      await patchLead(leadId, {
+        archived: false,
+        archiveReason: "",
+        archivedDate: ""
+      });
+      addActivityLog(`Restored ${lead.name} (${lead.org}) back to active ${lead.region} pipeline.`);
+      showToast(`Restored ${lead.name} to active pipeline!`, "sage");
+    };
+
+    // -----------------------------------------------------------------------
+    // MASTER REFRESH
+    // -----------------------------------------------------------------------
+    function refreshAllViews() {
+      const activeCount = appState.leads.filter((l) => !l.archived).length;
+      const archiveCount = appState.leads.filter((l) => l.archived).length;
+
+      document.getElementById("nav-badge-active").textContent = activeCount;
+      document.getElementById("nav-badge-archive").textContent = archiveCount;
+
+      renderDashboard();
+      renderCrmLeads();
+      renderPlaybookAccordion();
+      updateScriptPreview();
+      renderArchiveVault();
+      lucide.createIcons();
+    }
+
+    // Boot Application
+    hydrateFromLocalCache();
+    refreshAllViews();
+    initCloudSync();
+  </script>
+</body>
+</html>
