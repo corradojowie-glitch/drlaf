@@ -122,7 +122,7 @@
         </button>
         <button onclick="switchMainTab('playbook')" data-tab="playbook"
           class="nav-tab-btn px-4 py-2 rounded-xl text-everwell-charcoal hover:bg-everwell-sageLight flex items-center gap-2 transition">
-          <i data-lucide="book-open" class="w-4 h-4"></i> 3. 5-Chapter Playbook & Script Generator
+          <i data-lucide="book-open" class="w-4 h-4"></i> 3. Partner Outreach Guide &amp; Email Templates
         </button>
         <button onclick="switchMainTab('archive')" data-tab="archive"
           class="nav-tab-btn px-4 py-2 rounded-xl text-everwell-charcoal hover:bg-everwell-sageLight flex items-center gap-2 transition">
@@ -156,7 +156,7 @@
           </button>
           <button onclick="switchMainTab('playbook')"
             class="px-4 py-2.5 rounded-xl bg-everwell-terracottaLight hover:bg-everwell-terracotta hover:text-white text-everwell-terracotta text-xs font-semibold border border-everwell-terracotta/30 flex items-center gap-2 transition">
-            <i data-lucide="sparkles" class="w-4 h-4"></i> Open Script Generator
+            <i data-lucide="mail" class="w-4 h-4"></i> Open Email Templates
           </button>
         </div>
       </div>
@@ -196,7 +196,7 @@
         <div class="flex items-center justify-between mb-4">
           <div>
             <h3 class="font-serif-display text-2xl font-bold text-everwell-sage">Recent Outreach Activity Log</h3>
-            <p class="text-xs text-slate-500">Real-time record of lead additions, stage updates, quick notes, and script copies</p>
+            <p class="text-xs text-slate-500">Real-time record of lead additions, stage updates, quick notes, and email copies</p>
           </div>
           <button onclick="switchMainTab('crm')" class="text-xs font-semibold text-everwell-terracotta hover:underline">
             Explore Full CRM →
@@ -207,33 +207,33 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- MODULE 2: MULTI-REGION PARTNER & LEAD CRM (US, UK, AUSTRALIA)       -->
+    <!-- MODULE 2: MULTI-REGION PARTNER & LEAD CRM (US • UK • AUSTRALIA)     -->
     <!-- =================================================================== -->
     <section id="tab-crm" class="module-view hidden space-y-5">
-      <!-- Regional Filter Tabs + View Switcher + Add CTA -->
-      <div class="bg-white p-5 rounded-2xl border border-everwell-border shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div class="flex flex-wrap items-center gap-2">
-          <button onclick="setCrmRegion('ALL')" data-region="ALL"
-            class="crm-region-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-everwell-sage text-white flex items-center gap-2 transition">
-            All Regions <span id="crm-count-ALL" class="px-1.5 py-0.5 rounded-full bg-white/20 text-[11px]">0</span>
-          </button>
-          <button onclick="setCrmRegion('United States')" data-region="United States"
-            class="crm-region-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-everwell-sand text-everwell-charcoal hover:bg-everwell-sageLight flex items-center gap-2 transition">
-            United States <span id="crm-count-US" class="px-1.5 py-0.5 rounded-full bg-everwell-sage/15 text-[11px]">0</span>
-          </button>
-          <button onclick="setCrmRegion('United Kingdom')" data-region="United Kingdom"
-            class="crm-region-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-everwell-sand text-everwell-charcoal hover:bg-everwell-sageLight flex items-center gap-2 transition">
-            United Kingdom <span id="crm-count-UK" class="px-1.5 py-0.5 rounded-full bg-everwell-sage/15 text-[11px]">0</span>
-          </button>
-          <button onclick="setCrmRegion('Australia')" data-region="Australia"
-            class="crm-region-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-everwell-sand text-everwell-charcoal hover:bg-everwell-sageLight flex items-center gap-2 transition">
-            Australia <span id="crm-count-AU" class="px-1.5 py-0.5 rounded-full bg-everwell-sage/15 text-[11px]">0</span>
-          </button>
-        </div>
+      <!-- Region Filter Bar & Layout Toggle -->
+      <div class="bg-white p-5 rounded-2xl border border-everwell-border shadow-xs space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="setCrmRegion('ALL')" data-region="ALL"
+              class="crm-region-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-everwell-sage text-white flex items-center gap-2 transition">
+              All Regions <span id="crm-count-ALL" class="px-1.5 py-0.5 rounded-full bg-white/20 text-[11px]">0</span>
+            </button>
+            <button onclick="setCrmRegion('United States')" data-region="United States"
+              class="crm-region-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-everwell-sand text-everwell-charcoal hover:bg-everwell-sageLight flex items-center gap-2 transition">
+              United States <span id="crm-count-US" class="px-1.5 py-0.5 rounded-full bg-black/10 text-[11px]">0</span>
+            </button>
+            <button onclick="setCrmRegion('United Kingdom')" data-region="United Kingdom"
+              class="crm-region-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-everwell-sand text-everwell-charcoal hover:bg-everwell-sageLight flex items-center gap-2 transition">
+              United Kingdom <span id="crm-count-UK" class="px-1.5 py-0.5 rounded-full bg-black/10 text-[11px]">0</span>
+            </button>
+            <button onclick="setCrmRegion('Australia')" data-region="Australia"
+              class="crm-region-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-everwell-sand text-everwell-charcoal hover:bg-everwell-sageLight flex items-center gap-2 transition">
+              Australia <span id="crm-count-AU" class="px-1.5 py-0.5 rounded-full bg-black/10 text-[11px]">0</span>
+            </button>
+          </div>
 
-        <div class="flex flex-wrap items-center gap-2.5">
-          <!-- Cards vs Table Toggle -->
-          <div class="inline-flex rounded-xl border border-everwell-border bg-everwell-sand p-1">
+          <!-- Cards / Table Toggle -->
+          <div class="flex items-center gap-1 bg-everwell-sand p-1 rounded-xl border border-everwell-border self-start">
             <button onclick="setCrmViewMode('cards')" id="crm-mode-cards"
               class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-everwell-sage text-white flex items-center gap-1.5 transition">
               <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i> Cards
@@ -243,72 +243,67 @@
               <i data-lucide="table" class="w-3.5 h-3.5"></i> Table
             </button>
           </div>
+        </div>
 
-          <button onclick="openAddLeadModal()"
-            class="px-4 py-2 rounded-xl bg-everwell-terracotta hover:bg-everwell-terracottaHover text-white text-xs font-semibold flex items-center gap-1.5 transition shadow-xs">
-            <i data-lucide="plus" class="w-4 h-4"></i> + Add Partner Lead
-          </button>
+        <!-- Search, Stage Filter & City/Market Filter -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-everwell-border">
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+            <input type="text" id="crm-search" oninput="renderCrmLeads()"
+              placeholder="Search contact, clinic, focus area, or notes..."
+              class="w-full pl-9 pr-3 py-2 rounded-xl border border-everwell-border text-xs focus:ring-2 focus:ring-everwell-sage outline-none" />
+          </div>
+          <select id="crm-stage-filter" onchange="renderCrmLeads()"
+            class="px-3 py-2 rounded-xl border border-everwell-border text-xs bg-everwell-cream font-medium text-everwell-charcoal">
+            <option value="">All Pipeline Stages</option>
+            <option value="Identified">Identified</option>
+            <option value="Initial Outreach">Initial Outreach</option>
+            <option value="Follow-Up Sent">Follow-Up Sent</option>
+            <option value="Discovery Call">Discovery Call</option>
+            <option value="Active Partner">Active Partner</option>
+          </select>
+          <select id="crm-city-filter" onchange="renderCrmLeads()"
+            class="px-3 py-2 rounded-xl border border-everwell-border text-xs bg-everwell-cream font-medium text-everwell-charcoal">
+            <option value="">All Cities / Markets</option>
+          </select>
         </div>
       </div>
 
-      <!-- Search Bar + Stage Filter + City/Market Filter -->
-      <div class="bg-white p-4 rounded-2xl border border-everwell-border shadow-xs grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <div class="lg:col-span-2 relative">
-          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-2.5"></i>
-          <input type="text" id="crm-search" oninput="renderCrmLeads()"
-            placeholder="Search by contact name, organization, city, focus area, or notes..."
-            class="w-full pl-9 pr-3 py-2 rounded-xl border border-everwell-border text-xs focus:ring-2 focus:ring-everwell-sage outline-none" />
-        </div>
-        <select id="crm-stage-filter" onchange="renderCrmLeads()"
-          class="px-3 py-2 rounded-xl border border-everwell-border text-xs bg-everwell-cream font-medium">
-          <option value="">All Stages</option>
-          <option value="Identified">Identified</option>
-          <option value="Initial Outreach">Initial Outreach</option>
-          <option value="Follow-Up Sent">Follow-Up Sent</option>
-          <option value="Discovery Call">Discovery Call</option>
-          <option value="Active Partner">Active Partner</option>
-        </select>
-        <select id="crm-city-filter" onchange="renderCrmLeads()"
-          class="px-3 py-2 rounded-xl border border-everwell-border text-xs bg-everwell-cream font-medium">
-          <option value="">All Cities / Markets</option>
-        </select>
-      </div>
-
-      <!-- Leads Container -->
+      <!-- CRM Lead Cards / Table Container -->
       <div id="crm-leads-container"></div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- MODULE 3: 5-CHAPTER STRATEGIC PLAYBOOK & SCRIPT GENERATOR           -->
+    <!-- MODULE 3: PARTNER OUTREACH GUIDE & EMAIL TEMPLATES                  -->
     <!-- =================================================================== -->
     <section id="tab-playbook" class="module-view hidden space-y-6">
       <div class="bg-white p-6 rounded-2xl border border-everwell-border shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-everwell-terracotta">Strategic Go-To-Market & Messaging</span>
-          <h2 class="font-serif-display text-3xl font-bold text-everwell-sage mt-1">5-Chapter Strategic Playbook & Outreach Script Generator</h2>
+          <span class="text-xs font-bold uppercase tracking-widest text-everwell-terracotta">Regional Outreach &amp; Messaging</span>
+          <h2 class="font-serif-display text-3xl font-bold text-everwell-sage mt-1">Partner Outreach Guide &amp; Email Templates</h2>
           <p class="text-xs sm:text-sm text-slate-600 mt-1">
-            Review market strategy & save live team playbook notes on the left; customize merge fields and copy outreach scripts on the right.
+            Review regional outreach notes on the left; customize contact details and copy ready-to-send email templates on the right.
           </p>
         </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <!-- LEFT 7 COLUMNS: 5-Chapter Interactive Playbook -->
+        <!-- LEFT 7 COLUMNS: Regional Outreach Guide -->
         <div class="lg:col-span-7 space-y-3" id="playbook-accordion-container"></div>
 
-        <!-- RIGHT 5 COLUMNS: Interactive Outreach Script Generator -->
+        <!-- RIGHT 5 COLUMNS: Email Template Customizer -->
         <div class="lg:col-span-5 bg-white p-6 rounded-2xl border border-everwell-border shadow-xs space-y-4 sticky top-36">
           <div class="flex items-center justify-between border-b border-everwell-border pb-3">
             <div>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-everwell-terracotta">Live Merge Variables</span>
-              <h3 class="font-serif-display text-2xl font-bold text-everwell-sage">Outreach Script Generator</h3>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-everwell-terracotta">Contact Personalization</span>
+              <h3 class="font-serif-display text-2xl font-bold text-everwell-sage">Email Template Customizer</h3>
             </div>
-            <i data-lucide="sparkles" class="w-5 h-5 text-everwell-terracotta"></i>
+            <i data-lucide="mail" class="w-5 h-5 text-everwell-terracotta"></i>
           </div>
 
           <!-- Script Selector -->
           <div>
-            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Select Outreach Template</label>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Select Email Template</label>
             <select id="script-template-selector" onchange="updateScriptPreview()"
               class="w-full px-3 py-2.5 rounded-xl border border-everwell-border bg-everwell-cream text-xs font-semibold text-everwell-charcoal">
               <option value="clinic_intro">1. US Integrative Health & Survivorship Clinic Intro</option>
@@ -355,7 +350,7 @@
 
           <button onclick="copyGeneratedScript()" id="copy-script-button"
             class="w-full py-2.5 px-4 rounded-xl bg-everwell-sage hover:bg-everwell-sageHover text-white text-xs font-semibold flex items-center justify-center gap-2 transition shadow-xs">
-            <i data-lucide="copy" class="w-4 h-4"></i> Copy Script
+            <i data-lucide="copy" class="w-4 h-4"></i> Copy Email
           </button>
         </div>
       </div>
@@ -515,6 +510,7 @@
   <!-- ===================================================================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
       getFirestore,
       collection,
@@ -550,7 +546,7 @@
     const PLAYBOOK_CHAPTERS = [
       {
         id: "ch1",
-        badge: "Chapter 1",
+        badge: "Focus Area 1",
         title: "US Market Expansion & Clinic Partnerships",
         summary: "Partnering with U.S. integrative health clinics, oncology survivorship teams, and neuropsychology networks to bridge post-discharge cognitive recovery ('chemo brain') and caregiver burnout.",
         bullets: [
@@ -561,8 +557,8 @@
       },
       {
         id: "ch2",
-        badge: "Chapter 2",
-        title: "UK Corporate & Private Health Feasibility",
+        badge: "Focus Area 2",
+        title: "UK Corporate & Private Health Outreach",
         summary: "Entering the United Kingdom through private Harley Street / regional wellness clinics and 'Carer-Friendly' corporate People & Culture leaders.",
         bullets: [
           "Focus on private integrative clinics and multinational corporate wellbeing teams rather than slow public procurement.",
@@ -572,8 +568,8 @@
       },
       {
         id: "ch3",
-        badge: "Chapter 3",
-        title: "Australia Wellness & Allied Health Entry",
+        badge: "Focus Area 3",
+        title: "Australia Wellness & Allied Health Outreach",
         summary: "Leveraging seamless Australian morning AEST live session alignment to support allied health survivorship networks and corporate EAP wellbeing programs.",
         bullets: [
           "Priority Metros: Sydney (NSW), Melbourne (Victoria), Brisbane & Gold Coast (QLD), and Perth (WA).",
@@ -583,7 +579,7 @@
       },
       {
         id: "ch4",
-        badge: "Chapter 4",
+        badge: "Focus Area 4",
         title: "Expert Consultant & GLG/Advisory Outreach",
         summary: "Positioning Dr. Lynn A. Fraley's 40+ years of clinical neuropsychology and health psychology leadership for executive advisory boards, GLG/AlphaSights consultations, and corporate keynote seminars.",
         bullets: [
@@ -594,8 +590,8 @@
       },
       {
         id: "ch5",
-        badge: "Chapter 5",
-        title: "Discovery Call & Onboarding Framework",
+        badge: "Focus Area 5",
+        title: "Discovery Call & Partner Onboarding",
         summary: "Structured 15-minute partner discovery call and zero-lift onboarding pathway to turn initial introductions into active referral partnerships.",
         bullets: [
           "Minutes 0–4: Listen to the partner's #1 post-treatment patient or working-caregiver bottleneck.",
@@ -886,11 +882,19 @@ www.drlaf.com`
     }
 
     // Initialize Firebase Cloud Firestore + Realtime Listeners
-    function initCloudSync() {
+    async function initCloudSync() {
       try {
         const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
         const db = getFirestore(app);
         appState.db = db;
+
+        // Attempt anonymous sign-in first so auth-guarded Firestore rules work automatically
+        try {
+          await signInAnonymously(auth);
+        } catch (authErr) {
+          console.info("Anonymous auth skipped (not enabled in console):", authErr.code);
+        }
 
         // Subscribe to `everwell_leads`
         onSnapshot(
@@ -917,8 +921,11 @@ www.drlaf.com`
             refreshAllViews();
           },
           (error) => {
-            console.warn("Firestore listener fallback to Local Preview Mode:", error.message);
-            setCloudStatusUI(false, "Local Preview Mode");
+            console.warn("Firestore listener fallback to Local Preview Mode:", error.code, error.message);
+            const reason = error.code === "permission-denied"
+              ? "Local Preview (Enable Firestore Rules)"
+              : "Local Preview (Create Firestore DB)";
+            setCloudStatusUI(false, reason);
             document.getElementById("seed-cloud-btn").classList.add("hidden");
             refreshAllViews();
           }
@@ -1282,7 +1289,7 @@ www.drlaf.com`
                 <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-everwell-border">
                   <button onclick="sendLeadToScriptGenerator('${l.id}')"
                     class="px-3 py-1.5 rounded-xl bg-everwell-sage hover:bg-everwell-sageHover text-white text-xs font-semibold flex items-center gap-1.5 transition">
-                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Use in Script Generator
+                    <i data-lucide="mail" class="w-3.5 h-3.5"></i> Prepare Email
                   </button>
                   <div class="flex items-center gap-1.5">
                     <button onclick="openEditLeadModal('${l.id}')"
@@ -1341,9 +1348,9 @@ www.drlaf.com`
                         class="w-full px-2.5 py-1.5 rounded-lg border border-everwell-border bg-everwell-cream text-xs" />
                     </td>
                     <td class="p-3.5 text-right whitespace-nowrap space-x-1">
-                      <button onclick="sendLeadToScriptGenerator('${l.id}')" title="Generate Script"
+                      <button onclick="sendLeadToScriptGenerator('${l.id}')" title="Prepare Email"
                         class="px-2.5 py-1.5 rounded-lg bg-everwell-sage hover:bg-everwell-sageHover text-white font-semibold inline-flex items-center gap-1">
-                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Script
+                        <i data-lucide="mail" class="w-3.5 h-3.5"></i> Email
                       </button>
                       <button onclick="openEditLeadModal('${l.id}')" title="Edit Lead"
                         class="px-2.5 py-1.5 rounded-lg border border-everwell-border hover:bg-everwell-sand font-semibold inline-flex items-center gap-1">
@@ -1503,16 +1510,16 @@ www.drlaf.com`
                   </ul>
                 </div>
 
-                <!-- Cloud-Synced Chapter Strategy Notes -->
+                <!-- Cloud-Synced Section Notes -->
                 <div class="pt-1 space-y-2">
                   <div class="flex items-center justify-between">
-                    <label class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Team Strategy Notes (${ch.badge})</label>
+                    <label class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Outreach Notes (${ch.badge})</label>
                     <button onclick="savePlaybookChapterNote('${ch.id}')"
                       class="px-3 py-1 rounded-lg bg-everwell-sage hover:bg-everwell-sageHover text-white text-[11px] font-semibold transition">
-                      Save Chapter Note
+                      Save Note
                     </button>
                   </div>
-                  <textarea id="pb-note-${ch.id}" rows="2" placeholder="Record team strategy notes or regional priorities for ${ch.badge}..."
+                  <textarea id="pb-note-${ch.id}" rows="2" placeholder="Record outreach notes or regional priorities for ${ch.badge}..."
                     class="w-full p-2.5 rounded-xl border border-everwell-border bg-everwell-cream text-xs text-slate-700 focus:ring-2 focus:ring-everwell-sage outline-none">${savedNote}</textarea>
                 </div>
               </div>
@@ -1534,8 +1541,8 @@ www.drlaf.com`
       const noteText = textarea.value.trim();
       appState.playbookNotes[chId] = noteText;
       saveToLocalCache();
-      addActivityLog(`Saved team playbook note on ${chId.toUpperCase()}.`);
-      showToast("Playbook note saved!", "sage");
+      addActivityLog(`Saved outreach guide note on ${chId.toUpperCase()}.`);
+      showToast("Outreach note saved!", "sage");
 
       if (appState.isCloudConnected && appState.db) {
         try {
@@ -1590,7 +1597,7 @@ www.drlaf.com`
 
       switchMainTab("playbook");
       updateScriptPreview();
-      showToast(`Loaded ${lead.name} into Script Generator`, "sage");
+      showToast(`Loaded ${lead.name} into Email Templates`, "sage");
     };
 
     window.copyGeneratedScript = function () {
@@ -1611,10 +1618,10 @@ www.drlaf.com`
       const btn = document.getElementById("copy-script-button");
       btn.innerHTML = '<i data-lucide="check" class="w-4 h-4"></i> Copied to Clipboard!';
       lucide.createIcons();
-      addActivityLog("Copied personalized outreach script for " + document.getElementById("merge-organization").value + ".");
-      showToast("Script copied to clipboard!", "sage");
+      addActivityLog("Copied personalized outreach email for " + document.getElementById("merge-organization").value + ".");
+      showToast("Email copied to clipboard!", "sage");
       setTimeout(() => {
-        btn.innerHTML = '<i data-lucide="copy" class="w-4 h-4"></i> Copy Script';
+        btn.innerHTML = '<i data-lucide="copy" class="w-4 h-4"></i> Copy Email';
         lucide.createIcons();
       }, 2000);
     };
